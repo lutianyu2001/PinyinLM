@@ -1,0 +1,5 @@
+# The exact versions the test sets were built with: build.py refuses others, since the keys and the
+# traditional-to-simplified conversion depend on them.
+opencc==1.4.2
+pypinyin==0.55.0
+pyarrow==26.0.0

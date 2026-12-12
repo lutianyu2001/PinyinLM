@@ -1,0 +1,11 @@
+__pycache__/
+/eval/driver
+/eval/driver.librime
+
+# the kernel cache the plugin writes beside a model
+/models/*.cache
+
+# what datasets/public-test-sets/scripts/make.sh downloads and builds
+/datasets/public-test-sets/sources/
+/datasets/public-test-sets/built/
+/datasets/public-test-sets/venv/

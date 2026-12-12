@@ -1,0 +1,10 @@
+id	field	text	reason
+H001573	own_context	你是否可以尝试分析一下手机号10000000001 再分析一下手机号10000000002 	anonymized
+H003296	own_context	 姓名张三,出生日期20000101,男 姓名李四,出生日期20000102,女 生辰辰时 哪年桃花运最旺 	anonymized
+H004728	own_context	 地址某路1号 姓名张三 手机号10000000011 某省某市某县某镇 	anonymized
+H005237	own_context	1月5日 出生日期2000年1月6日 男 姓名张伟出生年月日2000年1月5	anonymized
+H005619	own_context	姓名王芳,出生日期20000103,女 爱情方面呢 事业方面呢 财运方面呢 姓名李娜,出生日期20000104,女 	anonymized
+H005779	own_context	QQ空间链接 q.com/10000000004/infocenter?via=toolbar 	anonymized
+H007324	own_context	4移位加密7位数 手机号10000000003移位加密7位数,1是首位 1150531	anonymized
+H008194	own_context	有桃花运吗 酿成桃花煞或者桃花劫了怎么办 再换一个人算 姓名张伟,出生日期20000105 	anonymized
+H002318	own_context	你是否可以尝试分析一下手机号10000000001 再分析一下手机号10000000002 	anonymized

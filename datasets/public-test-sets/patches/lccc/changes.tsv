@@ -1,0 +1,602 @@
+change	split	op	id	field	start	length	old	new	from	reason
+1	dev	edit	X000009	keys			nkuailaikuailai	ngkuailaikuailai		keys
+2	dev	delete	X000016	case						name
+3	dev	insert	X000016	16						name
+4	dev	edit	X000029	target	9	1		啊		typo
+5	dev	edit	X000045	target	5	1		男		typo
+6	dev	delete	X000054	case						removed: ambiguous
+7	dev	delete	X000055	case						keys
+8	dev	insert	X000055	54						keys
+9	dev	delete	X000057	case						name
+10	dev	insert	X000057	56						name
+11	dev	edit	X000059	keys			nnxiexie	ngngxiexie		keys
+12	dev	edit	X000080	keys			zhenqingshiyidinanguoleyixia	zhenqingshiyidenanguoleyixia		keys
+13	dev	delete	X000085	case						removed: ambiguous
+14	dev	delete	X000149	case						name
+15	dev	insert	X000149	147						name
+16	dev	delete	X000157	case						name
+17	dev	insert	X000157	155						name
+18	dev	edit	X000160	target	3	1		地		usage
+19	dev	edit	X000180	keys			doushuowozhidaileyifuge	doushuowozhidaileyifulo		keys
+20	dev	delete	X000182	case						corrected
+21	dev	delete	X000183	case						removed: usage
+22	dev	insert	X000182	180						corrected
+23	dev	edit	X000188	target	3	1		得		usage
+24	dev	edit	X000202	keys			hahahanijingchanghebaijiuge	hahahanijingchanghebaijiulo		keys
+25	dev	delete	X000222	case						name
+26	dev	delete	X000223	case						removed
+27	dev	insert	X000222	219						name
+28	dev	delete	X000228	case						name
+29	dev	insert	X000228	224						name
+30	dev	delete	X000236	case						name
+31	dev	insert	X000236	232						name
+32	dev	delete	X000276	case						name
+33	dev	insert	X000276	272						name
+34	dev	delete	X000282	case						removed: ambiguous
+35	dev	edit	X000305	target	8	1		啊		typo
+36	dev	delete	X000320	case						removed: ambiguous
+37	dev	delete	X000326	case						name
+38	dev	insert	X000326	320						name
+39	dev	edit	X000338	keys			yiqieduhuihaoqilaide	yiqiedouhuihaoqilaide		keys
+40	dev	delete	X000343	case						name
+41	dev	edit	X000358	target	2	1		得		usage
+42	dev	edit	X000363	keys			zhedekanwoxinqingle	zhedeikanwoxinqingle		keys
+43	dev	edit	X000374	target	4	1		得		usage
+44	dev	edit	X000385	target	9	1		得		usage
+45	dev	edit	X000403	keys			nhengnhengtingshuoqimofuxigezhongfahe	nghengnghengtingshuoqimofuxigezhongfahe		keys
+46	dev	delete	X000410	case						name
+47	dev	delete	X000411	case						removed: ambiguous
+48	dev	delete	X000412	case						name
+49	dev	insert	X000410	403						name
+50	dev	insert	X000412	404						name
+51	dev	delete	X000420	case						name
+52	dev	insert	X000420	412						name
+53	dev	edit	X000425	target	5	1		再		typo
+54	dev	edit	X000431	keys			neidizheyiheqimademai	neidizheyiheqimadeimai		keys
+55	dev	delete	X000451	case						removed: ambiguous
+56	dev	delete	X000454	case						removed: ambiguous
+57	dev	delete	X000456	case						name
+58	dev	insert	X000456	446						name
+59	dev	delete	X000459	case						name
+60	dev	insert	X000459	449						name
+61	dev	delete	X000465	case						name
+62	dev	insert	X000465	455						name; typo
+63	dev	delete	X000471	case						name
+64	dev	insert	X000471	461						name
+65	dev	delete	X000477	case						removed: ambiguous
+66	dev	delete	X000490	case						name
+67	dev	insert	X000490	479						name
+68	dev	edit	X000501	keys			youwanxuyaoduozhangshijian	youwanxuyaoduochangshijian		keys
+69	dev	edit	X000511	target	11	1		得		usage
+70	dev	edit	X000529	target	3	1		得		usage
+71	dev	delete	X000556	case						removed: ambiguous
+72	dev	delete	X000596	case						name
+73	dev	insert	X000596	584						name
+74	dev	delete	X000616	case						name
+75	dev	insert	X000616	604						name
+76	dev	delete	X000623	case						name
+77	dev	insert	X000623	611						name
+78	dev	delete	X000625	case						removed: usage
+79	dev	edit	X000631	keys			nnnnulidaojiandaoni	ngngngnulidaojiandaoni		keys
+80	dev	delete	X000651	case						name
+81	dev	insert	X000651	638						name
+82	dev	delete	X000666	case						name
+83	dev	insert	X000666	653						name
+84	dev	edit	X000671	target	8	1		得		usage
+85	dev	delete	X000673	case						removed: ambiguous
+86	dev	delete	X000711	case						removed: usage
+87	dev	edit	X000713	target	0	1		逢		typo
+88	dev	edit	X000728	keys			chuhanbazhifangdouchumole	chuhanbazhifangdouchumeile		keys
+89	dev	edit	X000744	target	4	1		刘		typo
+90	dev	delete	X000751	case						name
+91	dev	insert	X000751	736						name
+92	dev	delete	X000756	case						name
+93	dev	insert	X000756	741						name
+94	dev	delete	X000772	case						name
+95	dev	insert	X000772	757						name
+96	dev	delete	X000777	case						name
+97	dev	insert	X000777	762						name
+98	dev	edit	X000785	keys			laiyibeige	laiyibeilo		keys
+99	dev	delete	X000797	case						name
+100	dev	insert	X000797	782						name
+101	dev	edit	X000829	target	6	1		地		usage
+102	dev	delete	X000854	case						removed: ambiguous
+103	dev	delete	X000862	case						removed: ambiguous
+104	dev	delete	X000863	case						keys
+105	dev	insert	X000863	846						keys
+106	dev	delete	X000868	case						name
+107	dev	insert	X000868	851						name
+108	dev	edit	X000879	keys			xianmunidezhangtuia	xianmunidechangtuia		keys
+109	dev	delete	X000896	case						name
+110	dev	insert	X000896	879						name; keys
+111	dev	delete	X000905	case						name
+112	dev	insert	X000905	888						name
+113	dev	edit	X000920	keys			jiuzaizhangzhoudaomatoupangbian	jiuzaichangzhoudaomatoupangbian		keys; typo
+114	dev	edit	X000920	target	3	1		洲		keys; typo
+115	dev	delete	X000926	case						name
+116	dev	insert	X000926	909						name
+117	dev	edit	X000931	keys			nhaikeyinaqujiaohua	nghaikeyinaqujiaohua		keys
+118	dev	delete	X000970	case						name
+119	dev	insert	X000970	953						name
+120	dev	delete	X000981	case						name
+121	dev	insert	X000981	964						name; keys
+122	dev	delete	X000990	case						name
+123	dev	insert	X000990	973						name
+124	dev	edit	X001005	keys			kantouxiangjiuzhidaoge	kantouxiangjiuzhidaolo		keys
+125	dev	delete	X001009	case						removed: ambiguous
+126	dev	delete	X001010	case						corrected
+127	dev	insert	X001010	992						corrected
+128	dev	delete	X001013	case						name
+129	dev	insert	X001013	995						name
+130	dev	delete	X001015	case						removed
+131	dev	delete	X001024	case						removed: usage
+132	dev	edit	X001029	target	3	1		戴		typo
+133	dev	delete	X001031	case						name
+134	dev	insert	X001031	1011						name
+135	dev	edit	X001036	target	14	1		啊		typo
+136	dev	edit	X001038	keys			nideyougeche	nideiyougeche		keys
+137	dev	delete	X001051	case						name
+138	dev	insert	X001051	1031						name
+139	dev	delete	X001057	case						name
+140	dev	insert	X001057	1037						name
+141	dev	edit	X001059	target	4	1		得		usage
+142	dev	delete	X001071	case						name
+143	dev	insert	X001071	1051						name
+144	dev	delete	X001076	case						name
+145	dev	insert	X001076	1056						name
+146	dev	delete	X001084	case						name
+147	dev	insert	X001084	1064						name
+148	dev	delete	X001104	case						name
+149	dev	insert	X001104	1084						name
+150	dev	delete	X001124	case						name
+151	dev	insert	X001124	1104						name
+152	dev	edit	X001127	target	2	1		地		usage
+153	dev	delete	X001155	case						name
+154	dev	delete	X001156	case						name
+155	dev	insert	X001155	1135						name
+156	dev	insert	X001156	1136						name
+157	dev	delete	X001163	case						name
+158	dev	insert	X001163	1143						name
+159	dev	delete	X001169	case						removed: usage
+160	dev	delete	X001179	case						name
+161	dev	insert	X001179	1158						name
+162	dev	edit	X001188	keys			ntaohuaile	ngtaohuaile		keys
+163	dev	edit	X001193	target	7	1		的		usage
+164	dev	edit	X001196	keys			nnnn	ngngngng		keys
+165	dev	edit	X001205	keys			hahajinwanwandekaixindia	hahajinwanwandekaixindea		reading; usage
+166	dev	edit	X001205	target	8	1		的		reading; usage
+167	dev	delete	X001216	case						name
+168	dev	insert	X001216	1195						name
+169	dev	delete	X001222	case						name
+170	dev	insert	X001222	1201						name
+171	dev	delete	X001243	case						name
+172	dev	insert	X001243	1222						name
+173	dev	edit	X001254	target	4	1		征		typo
+174	dev	delete	X001260	case						name
+175	dev	insert	X001260	1239						name
+176	dev	delete	X001274	case						name
+177	dev	insert	X001274	1253						name
+178	dev	delete	X001286	case						name
+179	dev	insert	X001286	1265						name
+180	dev	edit	X001309	keys			gaifanghuandefang	gaifanghaideifang		keys
+181	dev	edit	X001355	target	6	1		得		typo; usage
+181	dev	edit	X001355	target	2	1		萤		typo; usage
+182	dev	edit	X001357	target	9	1		啊		typo; usage
+182	dev	edit	X001357	target	5	1		得		typo; usage
+183	dev	edit	X001371	keys			mingyanrennengkanchulaishahenzhangdoukenengcaidao	mingyanrennengkanchulaishahenchangdoukenengcaidao		keys
+184	dev	delete	X001384	case						name
+185	dev	insert	X001384	1363						name
+186	dev	edit	X001393	target	1	1		得		usage
+187	dev	edit	X001399	target	12	1		院		typo
+188	dev	delete	X001408	case						name
+189	dev	insert	X001408	1387						name
+190	dev	delete	X001411	case						name
+191	dev	insert	X001411	1390						name
+192	dev	delete	X001429	case						removed
+193	dev	edit	X001441	target	0	1		寄		typo
+194	dev	delete	X001443	case						name
+195	dev	insert	X001443	1421						name
+196	dev	edit	X001445	target	5	1		得		usage
+197	dev	delete	X001456	case						removed: ambiguous
+198	dev	delete	X001485	case						name
+199	dev	insert	X001485	1462						name
+200	dev	delete	X001493	case						name
+201	dev	insert	X001493	1470						name
+202	dev	edit	X001510	target	4	1		测		typo
+203	dev	edit	X001524	keys			daxianreqingshihuodewenduhuanyingni	daxianreqingsihuodewenduhuanyingni		keys
+204	dev	edit	X001525	target	4	1		地		usage
+205	dev	edit	X001536	target	3	1		很		typo
+206	dev	edit	X001562	keys			nhuizhuyida	nghuizhuyida		keys
+207	dev	delete	X001595	case						name
+208	dev	insert	X001595	1572						name
+209	dev	delete	X001614	case						name
+210	dev	insert	X001614	1591						name
+211	dev	edit	X001625	target	1	1		时		typo
+212	dev	edit	X001634	target	3	1		得		usage
+213	dev	edit	X001646	keys			dangdimeishishidechangchangde	dangdimeishishideichangchangde		keys
+214	dev	delete	X001649	case						name
+215	dev	insert	X001649	1626						name
+216	dev	delete	X001657	case						name
+217	dev	insert	X001657	1634						name
+218	dev	edit	X001659	target	3	1		得		usage
+219	dev	edit	X001669	target	2	1		得		usage
+220	dev	edit	X001684	keys			hahahamixianhaimoguoqidema	hahahamixianhaimeiguoqidema		keys
+221	dev	delete	X001697	case						name
+222	dev	insert	X001697	1674						name
+223	dev	edit	X001699	target	4	1		啊		typo
+224	dev	delete	X001705	case						name
+225	dev	insert	X001705	1682						name
+226	dev	edit	X001711	keys			meiyinianduhuiyoupinweibianhuade	meiyiniandouhuiyoupinweibianhuade		keys
+227	dev	edit	X001720	target	5	1		应		typo
+228	dev	delete	X001724	case						name
+229	dev	insert	X001724	1701						name
+230	dev	delete	X001731	case						name
+231	dev	insert	X001731	1708						name
+232	dev	edit	X001737	target	2	1		得		usage
+233	dev	delete	X001764	case						name
+234	dev	insert	X001764	1741						name
+235	dev	edit	X001770	keys			jianyiyikaishijiupaiduixiaqukandafu	jianyiyikaishijiupaiduixiaqukandafo		keys
+236	dev	edit	X001779	keys			bengchuangyiciqimayaolianzhedishici	bengchuangyiciqimayaolianzhaodishici		keys
+237	dev	delete	X001827	case						removed
+238	dev	delete	X001854	case						name
+239	dev	insert	X001854	1830						name
+240	dev	delete	X001873	case						name
+241	dev	insert	X001873	1849						name
+242	dev	edit	X001883	keys			haidegennikeqiyixia	haideigennikeqiyixia		keys
+243	dev	edit	X001908	target	0	1		像		typo
+244	dev	edit	X001923	target	0	1		地		usage
+245	dev	delete	X001925	case						name
+246	dev	insert	X001925	1901						name
+247	dev	delete	X001933	case						removed: ambiguous
+248	dev	edit	X001969	target	2	1		余		typo
+249	dev	delete	X001983	case						name
+250	dev	insert	X001983	1958						name
+251	dev	edit	X001989	keys			dajiadouquhanguowangehuirema	dajiadouquhanguowanlohuirema		keys
+252	dev	delete	X001990	case						name
+253	dev	insert	X001990	1965						name
+254	dev	edit	X001994	keys			jiaguojiuyuedizaowanjilengle	jiaguojiuyuedizaowanyilengle		reading; typo
+255	dev	edit	X001994	target	7	1		已		reading; typo
+256	dev	insert	X002001	1976						refill: removed: ambiguous
+257	dev	insert	X002002	1977						refill: removed: ambiguous
+258	dev	insert	X002003	1978						refill: removed: usage
+259	dev	insert	X002004	1979						refill: removed
+260	dev	insert	X002005	1980						refill: removed: ambiguous
+261	dev	insert	X002006	1981						refill: removed: ambiguous
+262	dev	insert	X002007	1982						refill: removed: ambiguous
+263	dev	insert	X002008	1983						refill: removed: ambiguous
+264	dev	insert	X002009	1984						refill: removed: ambiguous
+265	dev	insert	X002010	1985						refill: removed: ambiguous
+266	dev	insert	X002011	1986						refill: removed: ambiguous
+267	dev	insert	X002012	1987						refill: removed: ambiguous
+268	dev	insert	X002013	1988						refill: removed: usage
+269	dev	insert	X002014	1989						refill: removed: ambiguous
+270	dev	insert	X002015	1990						refill: removed: usage
+271	dev	insert	X002016	1991						refill: removed: ambiguous
+272	dev	insert	X002017	1992						refill: removed: ambiguous
+273	dev	insert	X002018	1993						refill: removed: ambiguous
+274	dev	insert	X002019	1994						refill: removed
+275	dev	insert	X002020	1995						refill: removed: usage
+276	dev	insert	X002021	1996						refill: removed: usage
+277	dev	insert	X002022	1997						refill: removed
+278	dev	insert	X002023	1998						refill: removed
+279	dev	insert	X002024	1999						refill: removed: ambiguous
+280	dev	insert	X002025	2000						refill: ambiguous
+281	test	edit	X002040	keys			renshengjiushibuduandizaizongjiefansi	renshengjiushibuduandezaizongjiefansi		keys
+282	test	edit	X002044	target	8	1		得		usage
+283	test	delete	X002051	case						name
+284	test	insert	X002051	26						name
+285	test	delete	X002064	case						removed: ambiguous
+286	test	edit	X002069	target	1	1		撸		typo
+287	test	delete	X002080	case						name
+288	test	insert	X002080	54						name; keys
+289	test	edit	X002082	keys			suoyijiutiaokantabenlaijiubuhuizuihouyitige	suoyijiutiaokantabenlaijiubuhuizuihouyitilo		keys
+290	test	edit	X002089	target	12	1		变		typo
+291	test	delete	X002091	case						name
+292	test	delete	X002092	case						name
+293	test	insert	X002091	65						name; usage
+294	test	insert	X002092	66						name
+295	test	delete	X002096	case						name
+296	test	insert	X002096	70						name
+297	test	edit	X002098	target	9	1		哪		usage
+298	test	delete	X002113	case						name
+299	test	insert	X002113	87						name
+300	test	edit	X002118	keys			lingshengshirongmama	lingshengshirongmomo		keys
+301	test	delete	X002129	case						name
+302	test	insert	X002129	103						name
+303	test	edit	X002132	target	5	1		得		usage
+304	test	delete	X002155	case						removed: ambiguous
+305	test	edit	X002158	keys			zuijinchangchangdaguaishoudaguaishoun	zuijinchangchangdaguaishoudaguaishoung		keys
+306	test	edit	X002159	target	10	1		得		usage
+307	test	edit	X002167	keys			toufachangchangle	toufazhangchangle		keys
+308	test	delete	X002171	case						name
+309	test	insert	X002171	144						name
+310	test	edit	X002173	keys			dexishengduoshaodongwua	deixishengduoshaodongwua		keys
+311	test	delete	X002176	case						removed
+312	test	delete	X002182	case						name
+313	test	insert	X002182	154						name; keys
+314	test	delete	X002184	case						name
+315	test	insert	X002184	156						name
+316	test	edit	X002187	target	3	1		得		usage
+317	test	delete	X002192	case						name
+318	test	insert	X002192	164						name
+319	test	edit	X002195	keys			hebichulaihunhunge	hebichulaihunhunlo		keys; typo
+320	test	edit	X002195	target	2	1		出		keys; typo
+321	test	edit	X002215	target	1	1		像		typo
+322	test	delete	X002228	case						name
+323	test	delete	X002229	case						name
+324	test	insert	X002228	200						name
+325	test	insert	X002229	201						name
+326	test	delete	X002239	case						name
+327	test	insert	X002239	211						name
+328	test	edit	X002246	keys			niyoubushisuijuege	niyoubushisuijiaolo		keys
+329	test	edit	X002271	keys			ntebiehaodelana	ngtebiehaodelana		keys
+330	test	edit	X002289	target	0	1		试		typo
+331	test	edit	X002319	target	2	1		啊		typo
+332	test	delete	X002326	case						name
+333	test	insert	X002326	298						name
+334	test	edit	X002358	keys			nyijiaren	ngyijiaren		keys
+335	test	delete	X002373	case						name
+336	test	insert	X002373	345						name
+337	test	delete	X002378	case						name
+338	test	insert	X002378	350						name
+339	test	edit	X002386	target	8	1		充		typo
+340	test	delete	X002421	case						removed: ambiguous
+341	test	delete	X002444	case						name
+342	test	insert	X002444	415						name
+343	test	delete	X002449	case						keys
+344	test	delete	X002450	case						removed: ambiguous
+345	test	delete	X002451	case						keys
+346	test	insert	X002449	420						keys
+347	test	insert	X002451	421						keys
+348	test	delete	X002462	case						name
+349	test	insert	X002462	432						name
+350	test	delete	X002481	case						name
+351	test	insert	X002481	451						name
+352	test	delete	X002491	case						removed: ambiguous
+353	test	edit	X002494	keys			toufaliuzhangle	toufaliuchangle		keys
+354	test	delete	X002500	case						removed: ambiguous
+355	test	delete	X002505	case						name
+356	test	edit	X002510	target	1	1		得		usage
+357	test	edit	X002515	keys			maomiwandekaixinge	maomiwandekaixinlo		keys
+358	test	delete	X002523	case						removed
+359	test	edit	X002530	keys			nizhehuadeyisijiushishuonirenduoge	nizhehuadeyisijiushishuonirenduolo		keys
+360	test	edit	X002531	target	13	1		做		usage
+361	test	edit	X002540	target	11	1		地		usage
+362	test	delete	X002563	case						name
+363	test	delete	X002564	case						name
+364	test	insert	X002563	529						name
+365	test	insert	X002564	530						name
+366	test	edit	X002566	keys			nifengzhongkai	nifengchongkai		keys
+367	test	delete	X002571	case						name
+368	test	insert	X002571	537						name
+369	test	edit	X002576	keys			zuzhianpaizandefucong	zuzhianpaizandeifucong		keys
+370	test	edit	X002584	keys			zheyangjiuhenzisiliao	zheyangjiuhenzisile		keys
+371	test	delete	X002609	case						removed
+372	test	edit	X002635	target	5	1		得		usage
+373	test	edit	X002636	target	7	1		博		typo
+374	test	delete	X002642	case						removed: ambiguous
+375	test	edit	X002667	keys			wozuijinzongshishuibuzhe	wozuijinzongshishuibuzhao		keys
+376	test	delete	X002699	case						removed: ambiguous
+377	test	delete	X002715	case						name
+378	test	insert	X002715	678						name
+379	test	edit	X002718	target	13	1		的		typo
+379	test	edit	X002718	target	3	1		的		typo
+380	test	delete	X002724	case						name
+381	test	insert	X002724	687						name
+382	test	delete	X002736	case						name
+383	test	insert	X002736	699						name
+384	test	delete	X002743	case						name
+385	test	insert	X002743	706						name
+386	test	delete	X002745	case						name
+387	test	insert	X002745	708						name; keys
+388	test	edit	X002785	keys			desuishoujubao	deisuishoujubao		keys
+389	test	delete	X002788	case						name
+390	test	insert	X002788	751						name
+391	test	delete	X002799	case						name
+392	test	insert	X002799	762						name
+393	test	delete	X002802	case						removed
+394	test	edit	X002809	target	6	1		趟		typo
+395	test	delete	X002811	case						removed: usage
+396	test	edit	X002820	keys			nwanshangdaode	ngwanshangdaode		keys
+397	test	delete	X002843	case						removed: ambiguous
+398	test	edit	X002871	target	1	1		截		ambiguous
+399	test	delete	X002874	case						name
+400	test	insert	X002874	834						name
+401	test	edit	X002876	keys			jianjiemaobianzhangliaojieyixia	jianjiemaobianchangliaojieyixia		keys
+402	test	delete	X002885	case						removed: ambiguous
+403	test	delete	X002892	case						removed: ambiguous
+404	test	delete	X002895	case						name
+405	test	insert	X002895	853						name
+406	test	edit	X002904	keys			zhengchangjiaweige	zhengchangjiaweilo		keys
+407	test	delete	X002907	case						name
+408	test	insert	X002907	865						name
+409	test	edit	X002911	target	4	1		刘		typo
+410	test	delete	X002916	case						name
+411	test	insert	X002916	874						name
+412	test	edit	X002923	target	4	1		地		usage
+413	test	edit	X002932	keys			paiduitaizhangle	paiduitaichangle		keys
+414	test	edit	X002942	target	1	1		得		usage
+415	test	delete	X002952	case						removed
+416	test	delete	X002953	case						name
+417	test	insert	X002953	910						name
+418	test	edit	X002958	target	11	1		啊		typo
+419	test	edit	X002961	keys			nnzhegewozhidaoqiaokeliyangcong	ngngzhegewozhidaoqiaokeliyangcong		keys
+420	test	delete	X002965	case						name
+421	test	insert	X002965	922						name
+422	test	delete	X002977	case						name
+423	test	insert	X002977	934						name
+424	test	delete	X002988	case						removed: ambiguous
+425	test	edit	X003003	target	4	1		得		usage
+426	test	edit	X003012	target	1	1		得		usage
+427	test	edit	X003019	target	4	1		得		usage
+428	test	edit	X003029	target	2	1		得		usage
+429	test	edit	X003030	keys			wodexianfangzhekaikaiguang	wodeixianfangzhekaikaiguang		keys
+430	test	delete	X003028	case						name
+431	test	insert	X003028	984						name
+432	test	edit	X003048	keys			deyoukeshuozoujiuzoudexin	deiyoukeshuozoujiuzoudexin		keys
+433	test	delete	X003066	case						removed: usage
+434	test	delete	X003084	case						name
+435	test	insert	X003084	1039						name
+436	test	delete	X003099	case						name
+437	test	insert	X003099	1054						name
+438	test	delete	X003106	case						name
+439	test	insert	X003106	1061						name
+440	test	delete	X003111	case						name
+441	test	insert	X003111	1066						name
+442	test	edit	X003132	target	7	1		得		usage
+443	test	delete	X003171	case						name
+444	test	insert	X003171	1126						name
+445	test	delete	X003173	case						keys; removed: ambiguous
+446	test	edit	X003188	keys			wodebangnidehaizijiayou	wodeibangnidehaizijiayou		keys
+447	test	edit	X003209	target	2	1		得		usage
+448	test	delete	X003228	case						name
+449	test	insert	X003228	1182						name
+450	test	edit	X003231	keys			naxiaozhanglangshuzhaoshuzhejiuxiasile	naxiaozhanglangshuzheshuzhejiuxiasile		keys
+451	test	edit	X003242	keys			zongguidege	zongguidelo		keys
+452	test	delete	X003250	case						removed: usage
+453	test	edit	X003257	keys			yiqieduhuihao	yiqiedouhuihao		keys
+454	test	edit	X003289	target	2	1		得		usage
+455	test	delete	X003313	case						name
+456	test	insert	X003313	1266						name
+457	test	edit	X003330	target	5	1		地		usage
+458	test	delete	X003344	case						removed: ambiguous
+459	test	edit	X003389	keys			haidekaicheyixiaoshi	haideikaicheyixiaoshi		keys
+460	test	edit	X003402	target	1	1		会		typo
+461	test	delete	X003406	case						name
+462	test	insert	X003406	1358						name
+463	test	delete	X003408	case						removed
+464	test	delete	X003409	case						corrected
+465	test	insert	X003409	1360						corrected
+466	test	delete	X003421	case						removed: ambiguous
+467	test	edit	X003425	target	6	1		得		usage
+468	test	delete	X003440	case						name
+469	test	insert	X003440	1390						name
+470	test	delete	X003445	case						name
+471	test	insert	X003445	1395						name
+472	test	edit	X003450	target	3	1		得		usage
+473	test	delete	X003454	case						name
+474	test	insert	X003454	1404						name
+475	test	delete	X003456	case						removed
+476	test	delete	X003491	case						name
+477	test	insert	X003491	1440						name
+478	test	delete	X003512	case						name
+479	test	insert	X003512	1461						name
+480	test	edit	X003515	keys			xingfendaoshuibuzhe	xingfendaoshuibuzhao		keys
+481	test	edit	X003531	target	6	1		得		usage
+482	test	delete	X003535	case						name
+483	test	delete	X003552	case						name
+484	test	insert	X003552	1500						name
+485	test	delete	X003555	case						name
+486	test	delete	X003556	case						name
+487	test	insert	X003555	1503						name
+488	test	insert	X003556	1504						name
+489	test	edit	X003579	keys			ennejinergangnongde	ngnejinergangnongde		reading; typo
+490	test	edit	X003579	target	0	1		嗯		reading; typo
+491	test	delete	X003578	case						name
+492	test	insert	X003578	1526						name
+493	test	delete	X003581	case						removed
+494	test	edit	X003586	target	9	1		得		usage
+495	test	edit	X003593	keys			kanbujiannidexiaowozenmeshuidezhe	kanbujiannidexiaowozenmeshuidezhao		keys
+496	test	delete	X003592	case						name
+497	test	insert	X003592	1539						name
+498	test	delete	X003596	case						name
+499	test	insert	X003596	1543						name
+500	test	delete	X003600	case						removed: ambiguous
+501	test	edit	X003603	target	1	1		的		typo
+502	test	edit	X003605	target	2	1		戴		typo
+503	test	edit	X003617	target	3	1		得		usage
+504	test	edit	X003630	target	5	1		得		usage
+505	test	delete	X003639	case						name
+506	test	insert	X003639	1585						name
+507	test	delete	X003659	case						removed: ambiguous
+508	test	edit	X003662	target	6	1		暴		typo
+509	test	edit	X003673	target	2	1		地		usage
+510	test	edit	X003678	target	3	1		得		usage
+511	test	edit	X003685	target	1	1		的		usage
+512	test	delete	X003687	case						name
+513	test	insert	X003687	1632						name
+514	test	edit	X003703	keys			xiahuihuanyoujihuilaidaiwoyiquan	xiahuihaiyoujihuilaidaiwoyiquan		keys
+515	test	edit	X003717	target	7	1		得		usage
+516	test	delete	X003720	case						name
+517	test	insert	X003720	1665						name
+518	test	edit	X003738	target	4	1		得		usage
+519	test	delete	X003744	case						removed
+520	test	edit	X003755	keys			zuirangwogandongdijuranshicaidan	zuirangwogandongdejuranshicaidan		keys; usage
+521	test	edit	X003755	target	5	1		的		keys; usage
+522	test	edit	X003788	target	2	1		再		typo
+523	test	delete	X003794	case						keys
+524	test	delete	X003795	case						keys; removed: usage
+525	test	insert	X003794	1738						keys
+526	test	delete	X003799	case						removed
+527	test	edit	X003819	target	6	1		地		usage
+528	test	edit	X003820	keys			shijianzhangledianmingtiannengzoulume	shijianchangledianmingtiannengzoulume		keys
+529	test	edit	X003821	keys			chidongxihaidaizhuoyanjingne	chidongxihaidaizheyanjingne		keys; typo
+530	test	edit	X003821	target	7	1		镜		keys; typo
+531	test	edit	X003838	target	10	1		砺		typo
+532	test	delete	X003843	case						removed: usage
+533	test	delete	X003858	case						removed
+534	test	edit	X003870	keys			nnanna	ngnangna		keys
+535	test	delete	X003897	case						name
+536	test	insert	X003897	1837						name
+537	test	delete	X003902	case						name
+538	test	insert	X003902	1842						name
+539	test	edit	X003904	keys			taxiangshuowoyaonbianbiankuaidianbangwobabianbian	taxiangshuowoyaongbianbiankuaidianbangwobabianbian		keys
+540	test	delete	X003913	case						removed
+541	test	delete	X003918	case						name
+542	test	edit	X003939	target	7	1		得		usage
+543	test	delete	X003945	case						corrected
+544	test	delete	X003946	case						removed: ambiguous
+545	test	insert	X003945	1883						corrected
+546	test	edit	X003960	keys			woainijiuxingge	woainijiuxinglo		keys
+547	test	delete	X003966	case						name
+548	test	insert	X003966	1903						name
+549	test	edit	X003976	target	5	1		跟		typo
+550	test	delete	X003993	case						removed
+551	test	edit	X004013	keys			nnenijihao	ngnenijihao		keys
+552	test	delete	X004018	case						corrected
+553	test	delete	X004019	case						removed: usage
+554	test	insert	X004018	1954						corrected
+555	test	delete	X004024	case						typo
+556	test	delete	X004025	case						name
+557	test	insert	X004024	1959						typo
+558	test	insert	X004025	1960						name
+559	test	insert	X004026	1961						refill: removed: ambiguous
+560	test	insert	X004027	1962						refill: removed: ambiguous
+561	test	insert	X004028	1963						refill: removed
+562	test	insert	X004029	1964						refill: removed: ambiguous
+563	test	insert	X004030	1965						refill: removed: ambiguous
+564	test	insert	X004031	1966						refill: removed: ambiguous
+565	test	insert	X004032	1967						refill: removed: ambiguous
+566	test	insert	X004033	1968						refill: removed: ambiguous
+567	test	insert	X004034	1969						refill: removed
+568	test	insert	X004035	1970						refill: removed
+569	test	insert	X004036	1971						refill: removed: ambiguous
+570	test	insert	X004037	1972						refill: removed: ambiguous
+571	test	insert	X004038	1973						refill: removed
+572	test	insert	X004039	1974						refill: removed: usage
+573	test	insert	X004040	1975						refill: removed: ambiguous
+574	test	insert	X004041	1976						refill: removed: ambiguous
+575	test	insert	X004042	1977						refill: removed: ambiguous
+576	test	insert	X004043	1978						refill: removed
+577	test	insert	X004044	1979						refill: removed: ambiguous
+578	test	insert	X004045	1980						refill: removed: usage
+579	test	insert	X004046	1981						refill: removed: ambiguous
+580	test	insert	X004047	1982						refill: removed: usage
+581	test	insert	X004048	1983						refill: removed: ambiguous
+582	test	insert	X004049	1984						refill: removed
+583	test	insert	X004050	1985						refill: removed: ambiguous
+584	test	insert	X004051	1986						refill: removed
+585	test	insert	X004052	1987						refill: removed: ambiguous
+586	test	insert	X004053	1988						refill: removed
+587	test	insert	X004054	1989						refill: removed: ambiguous
+588	test	insert	X004055	1990						refill: removed: ambiguous
+589	test	insert	X004056	1991						refill: removed
+590	test	insert	X004057	1992						refill: removed: usage
+591	test	insert	X004058	1993						refill: removed
+592	test	insert	X004059	1994						refill: removed: usage
+593	test	insert	X004060	1995						refill: removed
+594	test	insert	X004061	1996						refill: removed
+595	test	insert	X004062	1997						refill: removed: ambiguous
+596	test	insert	X004063	1998						refill: removed: ambiguous
+597	test	insert	X004064	1999						refill: removed
+598	test	insert	X004065	2000						refill: removed: usage

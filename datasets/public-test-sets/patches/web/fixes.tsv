@@ -1,0 +1,29 @@
+id	field	start	length	text	reason
+W000067	keys	7	2	bao	keys
+W000286	keys	4	1	c	keys
+W000353	keys	5	1	t	keys
+W000491	keys	19	1	e	keys
+W000492	target	4	1	得	corrected
+W000498	target	5	1	地	corrected
+W000561	keys	25	0	o	keys
+W000621	target	5	1	地	corrected
+W001370	target	3	1	相	corrected
+W001370	target	5	1	地	corrected
+W001549	keys	21	1	e	keys
+W001805	keys	9	1		keys
+W002021	keys	21	1	u	keys
+W002095	target	6	1	啦	corrected
+W002956	target	0	1	哪	corrected
+W003092	target	3	1	地	corrected
+W003256	target	3	1	地	corrected
+W003482	keys	22	1	o	keys
+W003850	keys	21	2	xi	keys
+W003950	target	7	1	地	corrected
+W004046	keys	25	1	e	keys
+W004072	keys	6	0	i	keys
+W004087	keys	29	1	e	keys
+W004093	keys	4	1		keys
+W004118	keys	19	1	e	keys
+W004131	keys	16	4		reading
+W004131	target	5	1		corrected
+W004133	target	11	1	地	corrected

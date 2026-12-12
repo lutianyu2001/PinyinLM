@@ -1,0 +1,16 @@
+code	meaning
+ambiguous	another spelling fits the keys and the context as well
+anonymized	a context of the source whose personal details are replaced by made-up ones
+context	the context is changed or drawn anew
+corrected	a typo or nonstandard usage in the target, or a borrowed context drawn anew
+emptied	a context the original extraction leaves empty
+format	the column layout of the published files
+garbled	the context or the target is garbled text
+keys	the keys were generated with a wrong reading; corrected
+name	the target has an obscure name, an advertisement or unreadable text
+personal	the target is part of a person's details
+reading	the keys follow a corrected target
+refill	a screened case of the same draw takes the place of a removed one
+removed	the case says nothing about a model and leaves the set
+typo	a wrong character in the target; corrected
+usage	a word used against the standard usage in the target; corrected
