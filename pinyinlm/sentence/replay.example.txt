@@ -1,0 +1,55 @@
+$ pinyinlm/sentence/setup_user.sh ../rime-ice USER_DIR sentence_maker "$PWD/models/pinyinlm.safetensors"
+$ printf 'quguangzhouwanba\nxingfumeimandezhuyuan\n' | pinyinlm/sentence/replay.sh USER_DIR 5
+# Ryzen 9 5950X, one core, librime 1.10.0, rime-ice ec9fcfc, the Standard model
+# (models/pinyinlm.safetensors); times vary by a few ms between runs
+keys                              ms states  sentence
+q                                9.3      1  前
+qu                               1.1      0  去
+qug                             29.9      3  去过
+qugu                             9.1      1  去骨
+qugua                           11.9      2  去挂
+quguan                           9.9      1  取关
+quguang                         11.1      2  去逛
+quguangz                        32.7      5  去广州
+quguangzh                       34.8      5  去广州
+quguangzho                      13.1      2  去广州
+quguangzhou                      9.0      1  去广州
+quguangzhouw                    35.2      5  去广州湾
+quguangzhouwa                   28.8      6  去广州挖
+quguangzhouwan                  29.0      6  去广州湾
+quguangzhouwanb                 36.9      4  去广州玩不
+quguangzhouwanba                19.2      3  去广州玩吧
+  0 去广州玩吧	
+  1 去广州	
+  2 去	
+  3 区	
+  4 趣	
+
+keys                              ms states  sentence
+x                                9.3      1  下
+xi                               1.8      0  系
+xin                              0.6      0  新
+xing                             0.8      0  行
+xingf                           40.7      5  幸福
+xingfu                          18.4      2  幸福
+xingfum                         30.9      5  幸福吗
+xingfume                        11.7      2  幸福么
+xingfumei                       32.2      6  幸福美
+xingfumeim                      21.4      2  幸福美满
+xingfumeima                      3.1      0  幸福美吗
+xingfumeiman                    21.1      4  幸福美满
+xingfumeimand                   33.8      4  幸福美满的
+xingfumeimande                  20.4      3  幸福美满的
+xingfumeimandez                 39.3      6  幸福美满的自
+xingfumeimandezh                28.3      3  幸福美满的中
+xingfumeimandezhu                3.7      0  幸福美满的住
+xingfumeimandezhuy              32.6      4  幸福美满的祝愿
+xingfumeimandezhuyu              6.7      0  幸福美满的主语
+xingfumeimandezhuyua            32.9      5  幸福美满的主语啊
+xingfumeimandezhuyuan            5.7      0  幸福美满的祝愿
+  0 幸福美满的祝愿	
+  1 幸福美满的	
+  2 幸福美满	
+  3 幸福美	
+  4 幸福	
+
