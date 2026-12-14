@@ -5,7 +5,6 @@
 # real engine through the driver in eval/. usage: bash tests/opencc_layer.sh USER_DIR YAML
 #   USER_DIR  a user directory with luna_pinyin_simp deployed
 #   YAML      a patch for luna_pinyin_simp that sets up PinyinLM with sentence_maker/opencc: t2s.json
-#            
 set -e
 H=$(cd "$(dirname "$0")/.." && pwd)
 U=${1:?usage: opencc_layer.sh USER_DIR YAML}; Y=${2:?usage: opencc_layer.sh USER_DIR YAML}

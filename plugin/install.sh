@@ -23,7 +23,7 @@
 if [ -n "${ZSH_VERSION:-}" ]; then emulate sh; fi
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
-MODEL=$HERE/../models/pinyinlm.safetensors
+MODEL=$HERE/../models/pinyinlm-4x384-ngram.safetensors
 BIG_MODEL=$HERE/../models/pinyinlm-12x512.safetensors
 SHARED=${RIME_SHARED_DATA:-/usr/share/rime-data} # Rime's shared data, where the schemas a distribution ships are
 BEGIN='  # >>> PinyinLM >>>'

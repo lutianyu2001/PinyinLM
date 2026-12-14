@@ -1,55 +1,60 @@
-$ eval/setup_user.sh ../rime-ice USER_DIR sentence_maker "$PWD/models/pinyinlm.safetensors"
-$ printf 'quguangzhouwanba\nxingfumeimandezhuyuan\n' | eval/replay.sh USER_DIR 5
-# Ryzen 9 5950X, one core, librime 1.10.0, rime-ice ec9fcfc, the Standard model
-# (models/pinyinlm.safetensors); times vary by a few ms between runs
+$ eval/setup_user.sh ../rime-ice USER_DIR sentence_maker "$PWD/models/pinyinlm-4x384-ngram.safetensors"
+$ printf 'xianzaizhishengxiajiuping\t箱子里本来有十二瓶水\nxiexienibangwogai\n' | eval/replay.sh USER_DIR 5
+# Ryzen 9 5950X, one core, librime 1.18.0, rime-ice ec9fcfc, the Standard model
+# (models/pinyinlm-4x384-ngram.safetensors); times vary by a few ms between runs
 keys                              ms states  sentence
-q                                9.3      1  前
-qu                               1.1      0  去
-qug                             29.9      3  去过
-qugu                             9.1      1  去骨
-qugua                           11.9      2  去挂
-quguan                           9.9      1  取关
-quguang                         11.1      2  去逛
-quguangz                        32.7      5  去广州
-quguangzh                       34.8      5  去广州
-quguangzho                      13.1      2  去广州
-quguangzhou                      9.0      1  去广州
-quguangzhouw                    35.2      5  去广州湾
-quguangzhouwa                   28.8      6  去广州挖
-quguangzhouwan                  29.0      6  去广州湾
-quguangzhouwanb                 36.9      4  去广州玩不
-quguangzhouwanba                19.2      3  去广州玩吧
-  0 去广州玩吧	
-  1 去广州	
-  2 去	
-  3 区	
-  4 趣	
+x                               48.9     11  下
+xi                               1.6      0  洗
+xia                             31.4      5  下
+xian                             9.6      1  现
+xianz                           35.4      6  现在
+xianza                           8.4      1  闲杂
+xianzai                         53.7     12  现在
+xianzaiz                        21.3      4  现在这
+xianzaizh                       25.4      4  现在这
+xianzaizhi                      36.1      7  现在只
+xianzaizhis                     55.0     11  现在只剩
+xianzaizhish                    45.9      8  现在只剩
+xianzaizhishe                   33.8      6  现在只设
+xianzaizhishen                  12.1      2  现在置身
+xianzaizhisheng                 27.5      5  现在只剩
+xianzaizhishengx                67.8     11  现在只剩下
+xianzaizhishengxi               46.3      9  现在只剩西
+xianzaizhishengxia              46.1      9  现在只剩下
+xianzaizhishengxiaj             72.1     12  现在只剩下就
+xianzaizhishengxiaji            55.7     11  现在只剩下几
+xianzaizhishengxiajiu           17.9      2  现在只剩下九
+xianzaizhishengxiajiup          62.9     10  现在只剩下九品
+xianzaizhishengxiajiupi         20.6      3  现在只剩下九匹
+xianzaizhishengxiajiupin        10.5      1  现在只剩下九品
+xianzaizhishengxiajiuping       22.0      3  现在只剩下九瓶
+  0 现在只剩下九瓶	
+  1 现在	
+  2 现	
+  3 献	
+  4 显	
 
 keys                              ms states  sentence
-x                                9.3      1  下
-xi                               1.8      0  系
-xin                              0.6      0  新
-xing                             0.8      0  行
-xingf                           40.7      5  幸福
-xingfu                          18.4      2  幸福
-xingfum                         30.9      5  幸福吗
-xingfume                        11.7      2  幸福么
-xingfumei                       32.2      6  幸福美
-xingfumeim                      21.4      2  幸福美满
-xingfumeima                      3.1      0  幸福美吗
-xingfumeiman                    21.1      4  幸福美满
-xingfumeimand                   33.8      4  幸福美满的
-xingfumeimande                  20.4      3  幸福美满的
-xingfumeimandez                 39.3      6  幸福美满的自
-xingfumeimandezh                28.3      3  幸福美满的中
-xingfumeimandezhu                3.7      0  幸福美满的住
-xingfumeimandezhuy              32.6      4  幸福美满的祝愿
-xingfumeimandezhuyu              6.7      0  幸福美满的主语
-xingfumeimandezhuyua            32.9      5  幸福美满的主语啊
-xingfumeimandezhuyuan            5.7      0  幸福美满的祝愿
-  0 幸福美满的祝愿	
-  1 幸福美满的	
-  2 幸福美满	
-  3 幸福美	
-  4 幸福	
+x                                8.8      1  下
+xi                               1.6      0  系
+xie                             41.3      5  些
+xiex                            27.0      5  谢谢
+xiexi                           54.3     12  歇息
+xiexie                          52.2     11  谢谢
+xiexien                         48.1     10  谢西恩
+xiexieni                        50.9     11  谢谢你
+xiexienib                       60.7     12  谢谢你不
+xiexieniba                      53.4     12  谢谢你把
+xiexieniban                     44.6     10  谢谢你般
+xiexienibang                    28.3      6  谢谢你帮
+xiexienibangw                   57.2     11  谢谢你帮我
+xiexienibangwo                  20.3      4  谢谢你帮我
+xiexienibangwog                 47.2      8  谢谢你帮我过
+xiexienibangwoga                 3.9      0  谢谢你帮我尬
+xiexienibangwogai               12.0      2  谢谢你帮我改
+  0 谢谢你帮我改	
+  1 谢谢你	
+  2 谢谢	
+  3 🙏	
+  4 🩸	
 

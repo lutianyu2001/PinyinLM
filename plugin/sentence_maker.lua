@@ -21,7 +21,7 @@
 -- what is new.
 -- The memo is dropped when the context changes or grows past a size limit, and goes back to its root when the
 -- composition is cleared without a commit (Esc; an evaluation driver between its inputs), where the context stays.
--- With `max_steps` (default 4), one keystroke's search runs at most that many model steps; characters it cannot
+-- With `max_steps` (default 8), one keystroke's search runs at most that many model steps; characters it cannot
 -- reach are scored as if right after the context, and the next keystrokes go on from the memo.
 --
 -- The context is a window on the recently committed text (commit history, then the candidates picked in
@@ -49,7 +49,7 @@
 --     (a name, or an absolute path: /..., on Windows also C:/... . When the file cannot be loaded, the only
 --     candidate of every input is a message saying so, and with the ranking filter nothing else is offered:
 --     the schema types nothing until the path is right)
---   sentence_maker/beam: 3, sentence_maker/expand: 6, sentence_maker/lambda: 0.4
+--   sentence_maker/beam: 5, sentence_maker/expand: 10, sentence_maker/lambda: 0.4
 --   sentence_maker/word_penalty: 10.0
 --   sentence_maker/reading_share: 1.0                  (a single character of LESSER_READING typed with a reading
 --                                                        the dictionary weighs below its commonest one is charged
@@ -85,9 +85,11 @@
 --   sentence_maker/lattice_lookahead_trim: true       (a shortened query ends after its last vowel, n or g)
 --   sentence_maker/context_min: 20, sentence_maker/context_max: 32
 --   sentence_maker/background_steps: 4
---   sentence_maker/max_steps: 4                       (model steps per keystroke's search; 0: no limit)
+--   sentence_maker/max_steps: 8                       (model steps per keystroke's search; 0: no limit)
 --   sentence_maker/bare_steps: 4                      (model steps, background ones included, of a keystroke
 --     whose input ends in a bare initial, "...yanj": default max_steps; see "Bare initials")
+--   sentence_maker/long_keys: 64, sentence_maker/long_steps: 4   (an input of more than long_keys keys: at most
+--     long_steps model steps a keystroke, and no word ranking; long_keys 0: no such limit; see "Long inputs")
 --   sentence_maker/pair_cost: 1.3                     (steps a pair of states counts, see "Two states at once")
 --   sentence_maker/rank_pool: 20, sentence_maker/rank_top: 5   (word ranking: candidates taken, placed)
 --   sentence_maker/emoji_at: 5                        (menu position of an emoji among the ranked candidates;
@@ -254,8 +256,20 @@ end
 -- weigh as its entry anyway (user_floor), and the correction was lost. So when our sentence ends such a row, the
 -- whole row is written into the user dictionary as one word, spelled by the syllables of its parts, as the engine
 -- writes a row of its own (one commit). A sentence of ours committed as it is, no word picked before it, is not
--- learned, as before. The engine takes back what a commit taught when BackSpace follows it at once; so does this,
--- for a word that was not in the user dictionary before (one that was keeps the commit).
+-- learned, as before. The engine takes back what a commit taught when BackSpace follows it at once (within 3
+-- seconds), by discarding the transaction of the user dictionary it began at that commit. The row is worked out at
+-- the commit, before the engine's translators see it, and written once the commit is over (the context's update
+-- that clears it): into that same transaction, so the BackSpace takes it back with the engine's own learning.
+
+-- The plugin's Memory objects and that transaction. Every Memory of librime-lua is one of the engine's too: at a
+-- commit it begins a new transaction (committing the one open), at an unhandled key it commits it or, for BackSpace,
+-- discards it, and when it is destroyed it commits it. One made after the engine's translators runs after theirs at
+-- a commit, and one left to the collector is destroyed whenever the collector runs: either commits the engine's
+-- transaction before the BackSpace can discard it, so the BackSpace would take nothing back, the engine's own
+-- learning included (librime 1.18.0). So the Memory objects that live through a commit are those made at start,
+-- before the engine's translators (sentence_maker is the schema's first translator); one made while typing
+-- (env.mem, made again after the dictionary changes, see lattice) is let go, by `disconnect`, when the next commit
+-- begins.
 
 -- The spelling ("a b ", syllables each followed by a space, as the user dictionary keys words) of the dictionary's
 -- word `text` over all of `keys`, from the translator without the user dictionary; nil when it has no such word.
@@ -285,7 +299,7 @@ end
 
 local function learn(env, ctx)
   local shown = env.shown
-  env.taught = nil
+  env.to_learn = nil
   if not shown then return end
   local ok, err = pcall(function()
     local segs = ctx.composition:toSegmentation():get_segments()
@@ -295,7 +309,7 @@ local function learn(env, ctx)
     local c = last:get_selected_candidate()
     c = c and c:get_genuine()
     if not c or c.text ~= shown.text or c.type ~= "sentence" or c:to_phrase() then return end -- not our sentence
-    local mem = Memory(env.engine, env.engine.schema) -- made now: it reads the commit count as it is now
+    local mem = env.mem0
     local texts, codes = {}, {}
     for i = n - 1, 1, -1 do -- the words picked before it, back to where the engine's row would begin
       local s = segs[i]
@@ -325,31 +339,37 @@ local function learn(env, ctx)
     end
     local e = DictEntry()
     e.text, e.custom_code = table.concat(texts), table.concat(codes)
-    local new = (user_commits(mem, e.custom_code, e.text) or 0) <= 0
-    mem:update_userdict(e, 1, "")
-    env.taught = new and e or nil
+    env.to_learn = e
   end)
   if not ok then log.error("sentence_maker: learning a correction: " .. tostring(err)) end
 end
 
-local function unlearn(env, key)
-  local e = env.taught
-  env.taught = nil
-  if e and key:repr() == "BackSpace" then
-    local ok, mem = pcall(Memory, env.engine, env.engine.schema)
-    if ok and mem then mem:update_userdict(e, -1, "") end -- marked deleted, as the engine deletes a word
+-- A commit begins (before the engine's translators see it): the Memory objects made while typing are let go.
+-- Letting one go commits the transaction still open, as the engine's own Memory does next anyway.
+local function settle(env)
+  for _, m in ipairs(env.stale or {}) do m:disconnect() end
+  env.stale = {}
+  if env.mem and env.mem ~= env.mem0 then
+    env.mem:disconnect()
+    env.mem = env.mem0
   end
 end
 
 -- The session ends. What holds the user dictionary open is let go here and collected at once: the translator
--- with the user dictionary (env.words; env.english may be one too) and the Memory objects (env.mem, and those
--- learn and unlearn made). Left to the collector they stay for a while after the session, and librime's sync,
--- which runs right after the frontend has ended every session, cannot open the user dictionary then (LevelDB:
--- lock already held by process), so the user dictionary is not synced. Runs once a session, not while typing.
+-- with the user dictionary (env.words; env.english may be one too) and the Memory objects (env.mem0, env.mem and
+-- those settle has not let go yet). Left to the collector they stay for a while after the session, and librime's
+-- sync, which runs right after the frontend has ended every session, cannot open the user dictionary then
+-- (LevelDB: lock already held by process), so the user dictionary is not synced. Runs once a session.
 function M.fini(env)
   for _, c in ipairs(env.user_notifiers or {}) do c:disconnect() end
-  if env.mem and env.mem.disconnect then env.mem:disconnect() end
-  env.user_notifiers, env.mem, env.words, env.plain, env.english = nil, nil, nil, nil, nil
+  if env.mem0 and env.mem0.disconnect then
+    settle(env)
+    env.mem0:disconnect()
+  end
+  -- (a translator's memorize callback released by the collector crashed it: let go here, before the collection)
+  for _, t in pairs({ env.words, env.english }) do pcall(function() t:set_memorize_callback() end) end
+  env.user_notifiers, env.mem, env.mem0, env.stale = nil, nil, nil, nil
+  env.words, env.plain, env.english = nil, nil, nil
   collectgarbage("collect")
 end
 
@@ -401,8 +421,8 @@ function M.init(env)
   -- test cases' 2286 keys went over 100 ms. Starting at 1.5 times the heap and collecting twice as fast removes
   -- them (p99 101.5 -> 74.5 ms, heap peak 106 -> 77 MiB) and leaves rime-ice as it was (p99 60.0 -> 59.7 ms, heap
   -- 48 MiB), with the same menus; generational mode is 6-10 ms lower on Luna's p99 but adds 18.5 MiB on rime-ice.
-  -- Under LuaJIT (Lua 5.1's collector, which has
-  -- no "incremental" option and would stop the sentence maker here) the collector keeps its default.
+  -- Under LuaJIT (Lua 5.1's collector, which has no "incremental" option and would stop the sentence maker here)
+  -- the collector keeps its default.
   if not jit then collectgarbage("incremental", 150, 200) end
   local config = env.engine.schema.config
   local ns = env.name_space:gsub("^%*", "")
@@ -424,8 +444,8 @@ function M.init(env)
     end
     shared[path] = env.model
   end
-  env.beam = config:get_int(ns .. "/beam") or 3
-  env.expand = config:get_int(ns .. "/expand") or 6
+  env.beam = config:get_int(ns .. "/beam") or 5
+  env.expand = config:get_int(ns .. "/expand") or 10
   env.lambda = config:get_double(ns .. "/lambda") or 0.4
   env.word_penalty = config:get_double(ns .. "/word_penalty") or 10.0
   -- Lesser readings. The model sees characters, not the keys typed: a character whose rare reading shares its
@@ -494,37 +514,49 @@ function M.init(env)
       end
     end
   end
-  -- The user dictionary read directly (see user_entry). Its object counts the commits (the tick its weights decay
-  -- by) from when it is made, so it is made again whenever the dictionary changes: a commit, a word deleted from
-  -- it, the BackSpace that takes the last commit back (an unhandled key).
-  if env.plain and config:get_bool(ns .. "/user_table") ~= false then
+  -- The Memory made at start (see settle), which learn writes with and user_entry reads with until env.mem is made
+  -- again.
+  local user_table = config:get_bool(ns .. "/user_table") ~= false
+  local learn_corrections = config:get_bool(ns .. "/learn_corrections") ~= false
+  if env.plain and (user_table or learn_corrections) then
     local ok, mem = pcall(Memory, env.engine, env.engine.schema)
     if ok and mem then
-      env.mem = mem
-      env.user_loose = config:get_int(ns .. "/user_loose") or 50
-      env.ucache, env.udeep, env.ucount = {}, {}, 0
-      env.syl_of, env.syl_done = {}, {} -- what a typed syllable can be: token -> syllables; whether all are known
-      env.tok_plain = {}
-      env.learned, env.learned_n = {}, 0 -- candidates decoded: preedit -> text -> true
-      env.preedit_memo, env.ids_memo, env.memo_n = {}, {}, 0 -- what plain_words works out from a preedit, a text
-      local format = config:get_list("translator/preedit_format")
-      if format and format.size > 0 then
-        env.preedit_format = Projection()
-        env.preedit_format:load(format)
+      env.mem0, env.stale = mem, {}
+      if mem.disconnect then
+        env.user_notifiers = { env.engine.context.commit_notifier:connect(function() settle(env) end) }
       end
-      local ctx, dirty = env.engine.context, function() env.user_dirty = true end
-      env.user_notifiers = { ctx.commit_notifier:connect(dirty), ctx.delete_notifier:connect(dirty),
-        ctx.unhandled_key_notifier:connect(dirty) }
     else
-      log.error("sentence_maker: no Memory, user_table is off")
+      log.error("sentence_maker: no Memory, user_table and learn_corrections are off")
     end
   end
-  if env.plain and config:get_bool(ns .. "/learn_corrections") ~= false then -- (see learn)
+  -- The user dictionary read directly (see user_entry). Its object counts the commits (the tick its weights decay
+  -- by) from when it is made, in a librime whose user dictionary objects do not share that count, so it is made
+  -- again whenever the dictionary changes: a commit, a word deleted from it, the BackSpace that takes the last
+  -- commit back (an unhandled key).
+  if env.mem0 and user_table then
+    env.mem = env.mem0
+    env.user_loose = config:get_int(ns .. "/user_loose") or 50
+    env.ucache, env.udeep, env.ucount = {}, {}, 0
+    env.syl_of, env.syl_done = {}, {} -- what a typed syllable can be: token -> syllables; whether all are known
+    env.tok_plain = {}
+    env.learned, env.learned_n = {}, 0 -- candidates decoded: preedit -> text -> true
+    env.preedit_memo, env.ids_memo, env.memo_n = {}, {}, 0 -- what plain_words works out from a preedit, a text
+    local format = config:get_list("translator/preedit_format")
+    if format and format.size > 0 then
+      env.preedit_format = Projection()
+      env.preedit_format:load(format)
+    end
+    local ctx, dirty = env.engine.context, function() env.user_dirty = true end
+    env.user_notifiers = env.user_notifiers or {}
+    for _, n in ipairs({ ctx.commit_notifier, ctx.delete_notifier, ctx.unhandled_key_notifier }) do
+      table.insert(env.user_notifiers, n:connect(dirty))
+    end
+  end
+  if env.mem0 and learn_corrections then -- (see learn)
     local ctx = env.engine.context
     env.learn = true
     env.user_notifiers = env.user_notifiers or {}
     table.insert(env.user_notifiers, ctx.commit_notifier:connect(function(c) learn(env, c) end))
-    table.insert(env.user_notifiers, ctx.unhandled_key_notifier:connect(function(_, key) unlearn(env, key) end))
   end
   env.min_keys = config:get_int(ns .. "/min_keys") or 1
   env.max_words = config:get_int(ns .. "/max_words") or 100
@@ -533,8 +565,10 @@ function M.init(env)
   env.context_min = config:get_int(ns .. "/context_min") or 20
   env.context_max = config:get_int(ns .. "/context_max") or 32
   env.background = config:get_int(ns .. "/background_steps") or 4
-  env.max_steps = config:get_int(ns .. "/max_steps") or 4
+  env.max_steps = config:get_int(ns .. "/max_steps") or 8
   env.bare_steps = config:get_int(ns .. "/bare_steps")
+  env.long_keys = config:get_int(ns .. "/long_keys") or 64
+  env.long_steps = config:get_int(ns .. "/long_steps") or 4
   env.pair_cost = config:get_double(ns .. "/pair_cost") or 1.3
   env.depth = (env.model.context or math.huge) - 1 -- deepest state the model was trained to score from
   env.shift = math.min(config:get_int(ns .. "/window_shift") or 32, env.depth)
@@ -555,6 +589,13 @@ function M.init(env)
   -- English words (see "English words" at M.func)
   local english = config:get_string(ns .. "/english")
   if english then env.english = Component.Translator(env.engine, "", english) end
+  -- These two are the schema's own translators made a second time, each one of the engine's Memory objects too
+  -- (see settle): at a commit each would learn the words picked as the schema's own does, counting every word
+  -- twice, its copy written before the engine's transaction began and so kept after the BackSpace. They learn
+  -- nothing.
+  for _, t in pairs({ env.words, env.english }) do -- (librime-lua since 2024-05: set_memorize_callback)
+    pcall(function() t:set_memorize_callback(function() return true end) end)
+  end
   -- Banned phrases (banned: a file in the user directory, a phrase a line, # starts a comment): no sentence
   -- contains one, and the ranking filter takes a candidate that is one out of the menu.
   M.banned, env.banned, env.banned_bytes = {}, nil, 0
@@ -585,9 +626,18 @@ function M.init(env)
   env.user_notifiers = env.user_notifiers or {}
   table.insert(env.user_notifiers, ctx.update_notifier:connect(function(c)
     if not c:is_composing() then env.cleared = true end
+    local e = env.to_learn -- (see learn)
+    if e then
+      env.to_learn = nil
+      local ok, err = pcall(function() env.mem0:update_userdict(e, 1, "") end)
+      if not ok then log.error("sentence_maker: learning a correction: " .. tostring(err)) end
+    end
   end))
   -- evaluation: the context comes from the session, timings go to a log
   env.context_property = os.getenv("SENTENCE_MAKER_CONTEXT_PROPERTY") ~= nil
+  -- evaluation: every input starts from nothing computed, as the first input of a fresh engine does, so that a
+  -- case's result does not depend on which cases were typed before it in the same process
+  env.isolate = (os.getenv("SENTENCE_MAKER_ISOLATE") or "") ~= ""
   local logfile = os.getenv("SENTENCE_MAKER_LOG")
   if logfile then env.log = io.open(logfile, "a") end
   local timing = config:get_string(ns .. "/timing_log") -- for a device where no environment can be set
@@ -1293,9 +1343,16 @@ local function lattice(env, input, seg)
   if env.user_dirty then
     -- A Memory's user dictionary reads the count of commits (its tick) once, when it is made, and the engine's own
     -- one counts on alone: left as it is, this one would never see the words of this session grow old (a word
-    -- just committed weighs about e^6 more, fading over some 200 commits). A new one reads the count again.
-    local ok, mem = pcall(Memory, env.engine, env.engine.schema)
-    if ok and mem then env.mem = mem end
+    -- just committed weighs about e^6 more, fading over some 200 commits). A new one reads the count again. Made
+    -- only where the old ones can be let go (settle); kept until then, a few at most.
+    if env.mem0.disconnect then
+      local ok, mem = pcall(Memory, env.engine, env.engine.schema)
+      if ok and mem then
+        if env.mem ~= env.mem0 then table.insert(env.stale, env.mem) end
+        if #env.stale >= 16 then settle(env) end
+        env.mem = mem
+      end
+    end
     env.ucache, env.udeep, env.ucount, env.user_dirty = {}, {}, 0, nil
   end
   local old = env.lattice_input
@@ -1563,7 +1620,7 @@ end
 
 function M.func(input, seg, env)
   M.current, M.scored = nil, nil
-  env.shown, env.taught = nil, nil -- (a keystroke after a commit: BackSpace no longer takes back what it taught)
+  env.shown = nil
   if env.broken and seg:has_tag("abc") then -- the model did not load (M.init): the message, and nothing else
     M.current = { broken = true, input = input, start = seg.start, _end = seg._end }
     yield(Candidate("pinyinlm_error", seg.start, seg._end, env.broken, ""))
@@ -1574,6 +1631,7 @@ function M.func(input, seg, env)
   if short and not env.rank then return end
   local t0 = os.clock()
   env.input, env.steps, env.computed = input, 0, 0
+  if env.cleared and env.isolate then env.root, env.shadow = nil, nil end -- (evaluation; window reads env.root)
   local context = window(env, history(env) .. picked_before(env, seg))
   if not env.root or context ~= env.root.text or env.memo_size > MEMO_LIMIT then reset_memo(env, context)
   elseif env.cleared then env.memo, env.memo_size = { [""] = env.root.state }, 1 end
@@ -1584,7 +1642,12 @@ function M.func(input, seg, env)
   -- any of dozens of syllables' characters, most of which the next letter rules out; with bare_steps its
   -- search and background steps stop sooner, and the steps go to the keystrokes after it.
   env.bare = bare and env.bare_steps ~= nil
+  -- Long inputs: past long_keys keys the lattice, the search over the whole input and the word ranking take more
+  -- of a keystroke than its model steps, so a keystroke there runs at most long_steps steps and no ranking (the
+  -- menu after the sentence keeps the engine's order); the states it leaves are taken up by the next keystrokes.
+  local long = env.long_keys > 0 and #input > env.long_keys
   if env.bare then env.limit = env.steps + env.bare_steps
+  elseif long then env.limit = env.steps + env.long_steps
   else env.limit = env.max_steps > 0 and env.steps + env.max_steps or math.huge end
   local t1 = os.clock()
   env.banned_whole = nil -- whether the search dropped a sentence over the whole input for a banned phrase
@@ -1601,7 +1664,7 @@ function M.func(input, seg, env)
     end
     env.shown = { start = seg.start, input = input, text = text, words = words, tags = seg.tags }
   end
-  if env.rank then -- the ranking filter goes on from here, then runs the background steps
+  if env.rank and not long then -- the ranking filter goes on from here, then runs the background steps
     M.current = { env = env, input = input, start = seg.start, _end = seg._end, edges = edges, beams = beams,
       best = best, text = text, ms = (os.clock() - t0) * 1000, lattice_ms = (t1 - t0) * 1000 }
   else

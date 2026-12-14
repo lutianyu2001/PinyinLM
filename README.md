@@ -1,5 +1,9 @@
 # PinyinLM
 
+<p align="right">
+    <strong>English</strong> | <a href="./README/README_CN.md">中文</a>
+</p>
+
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 PinyinLM is a Transformer for whole-sentence Chinese pinyin input. It runs offline on one CPU core, as a pure-Lua plugin for the unmodified input method engine [Rime](https://rime.im/). The model only scores the sentences that Rime's dictionary allows, so a word added to the dictionary can be used in sentences without retraining.
@@ -30,11 +34,11 @@ For other resources, please see:
 
 ## Features
 
-- **Reads the context**: the text already committed decides between homophones, such as 九瓶 (nine bottles) and 酒瓶 (wine bottles), both typed `jiuping`.
+- **Reads the context**: the text before the cursor decides between 九瓶 (nine bottles) and 酒瓶 (wine bottles), both typed `jiuping`.
 - **Pure Lua**: the plugin runs on the librime-lua that Rime's frontends ship, with no native library to compile or install.
-- **Capped work per keystroke**: at most 4 model steps run at each key, and unfinished work carries over to the next one.
+- **Capped work per keystroke**: at most 8 model steps a key (4 on inputs of more than 64 keys); unfinished work carries over to the next key.
 - **Local**: it does not access the network and logs no keystrokes.
-- **Works with your dictionary**: the lattice is built from the words that your schema's own translator returns, your user dictionary included.
+- **Works with your dictionary**: sentences are built from your schema's words, your user dictionary included.
 
 ## Installation
 
@@ -85,7 +89,7 @@ You need a Rime frontend with librime-lua (many Rime schemas rely on it for thei
      sentence_maker/model: <MODEL_PATH>
    ```
 
-   `<MODEL_PATH>` is the path of the model relative to `<RIME_USER_DIR>`, such as `pinyinlm.safetensors`. [Models](#models) lists the models and what each is for.
+   `<MODEL_PATH>` is the path of the model relative to `<RIME_USER_DIR>`, such as `pinyinlm-4x384-ngram.safetensors`. [Models](#models) lists the models and what each is for.
 
    `pin_cand_filter: []` clears rime-ice's pinned candidates, which would otherwise come before the sentence. Leave it out for a schema without them.
 
@@ -112,11 +116,11 @@ The header of `plugin/sentence_maker.lua` lists every setting of the plugin.
 
 ### Without an Input Method
 
-`replay.sh` types pinyin key by key into a headless Rime and prints the time and the candidates of each keystroke. It needs gcc and a librime with librime-lua installed under `<LIBRIME_PREFIX>`.
+`replay.sh` types pinyin key by key into a headless Rime and prints the time and the sentence of each keystroke, then the first candidates. Each input line holds the keys and, after a tab, the text before the cursor, if any. It needs gcc and a librime with librime-lua installed under `<LIBRIME_PREFIX>`.
 
 ```bash
-RIME_PREFIX=<LIBRIME_PREFIX> eval/setup_user.sh <RIME_ICE_CLONE> <USER_DIR> sentence_maker "$PWD/models/pinyinlm.safetensors"
-printf 'quguangzhouwanba\nxingfumeimandezhuyuan\n' | eval/replay.sh <USER_DIR> 5
+RIME_PREFIX=<LIBRIME_PREFIX> eval/setup_user.sh <RIME_ICE_CLONE> <USER_DIR> sentence_maker "$PWD/models/pinyinlm-4x384-ngram.safetensors"
+printf 'xianzaizhishengxiajiuping\t箱子里本来有十二瓶水\nxiexienibangwogai\n' | eval/replay.sh <USER_DIR> 5
 ```
 
 `setup_user.sh` clones rime-ice into `<RIME_ICE_CLONE>` when it is not there and makes a Rime user directory of its own in `<USER_DIR>`. `eval/replay.example.txt` shows the output.
@@ -126,7 +130,7 @@ printf 'quguangzhouwanba\nxingfumeimandezhuyuan\n' | eval/replay.sh <USER_DIR> 5
 `tests/run.sh` runs every test of the plugin in a temporary directory and reports which passed:
 
 ```bash
-RIME_PREFIX=<LIBRIME_PREFIX> bash tests/run.sh <RIME_ICE_CLONE> models/pinyinlm.safetensors
+RIME_PREFIX=<LIBRIME_PREFIX> bash tests/run.sh <RIME_ICE_CLONE> models/pinyinlm-4x384-ngram.safetensors
 ```
 
 Its header lists what the tests need. Set `JIT_PREFIX` to a librime built against LuaJIT to run the LuaJIT test too.
@@ -137,30 +141,32 @@ On Windows, `tests\install_files.cmd` tests `plugin\install.cmd` in a temporary 
 
 | File | Layers × hidden size | Size | For |
 |---|---|---|---|
-| `models/pinyinlm.safetensors` | 4 × 384, with a character n-gram table | 58.6 MB | librime-lua with plain Lua (PLIME's Standard model) |
+| `models/pinyinlm-4x384-ngram.safetensors` | 4 × 384, with a character n-gram table | 58.6 MB | librime-lua with plain Lua (PLIME's Standard model) |
 | `models/pinyinlm-12x512.safetensors` | 12 × 512 | 22.1 MB | librime-lua built against LuaJIT (PLIME's Large model) |
+| `models/pinyinlm-4x384.safetensors` | 4 × 384 | 7.2 MB | where 58.6 MB is too large to ship, such as a web page |
 
-Both are int8 and trained on the Chinese part of FineWeb-2 (ODC-By 1.0) and the user messages of WildChat-4.8M (ODC-By 1.0), with designed sentences on confusable homophones.
+All three are int8. [`models/README.md`](models/README.md) is the model card, with the training data and their licenses.
 
 ## Performance
 
-Sentence accuracy in Rime, with context:
+Sentence accuracy (%) in Rime with rime-ice, with context:
 
-| System | Size | Web | Chat |
-|---|---|---|---|
-| rime-ice | | 58.4% | 63.8% |
-| rime-ice + Wanxiang model | 418 MB | 66.2% | 72.4% |
-| rime-ice + PinyinLM | 59 MB | 80.6% | 84.3% |
+| System | Size | Web | Chat | Long input | Confusables | Dictionary |
+|---|---|---|---|---|---|---|
+| rime-ice | | 58.4 | 63.8 | 5.7 | 55.6 | 12.2 |
+| rime-ice + Wanxiang model | 418 MB | 66.2 | 72.4 | 11.7 | 66.9 | 41.2 |
+| rime-ice + PinyinLM 4×384 n-gram | 59 MB | 83.9 | 86.7 | 29.6 | 87.1 | 59.2 |
+| rime-ice + PinyinLM 12×512 (LuaJIT) | 22 MB | 85.7 | 87.8 | 36.8 | 93.6 | 65.0 |
 
 Against off-the-shelf input methods, typed without context:
 
-| System | Confusable homophones | Web | Chat |
-|---|---|---|---|
-| Google Input Tools | 73.3% | 73.2% | 74.4% |
-| Apple Pinyin | 72.3% | 69.7% | 74.9% |
-| PinyinLM in Rime | 82.1% | 75.5% | 82.6% |
+| System | Web | Chat | Confusables | Dictionary |
+|---|---|---|---|---|
+| Google Input Tools | 75.3 | 75.6 | 71.9 | 45.7 |
+| Apple Pinyin | 72.2 | 76.0 | 70.9 | 44.7 |
+| PinyinLM 4×384 n-gram in Rime | 78.5 | 85.1 | 83.1 | 59.2 |
 
-A keystroke takes 31 ms on average and 58 ms at the 99th percentile, on one core of a Ryzen 9 5950X without a GPU.
+With the 4×384 n-gram model, a keystroke takes 41 ms on average and 85 ms at the 99th percentile (one core of a Ryzen 9 5950X).
 
 ## Datasets
 
@@ -203,7 +209,7 @@ The accuracy is the figure after `1st`. For the chat set without context, it is 
 
 | Path | Content |
 |---|---|
-| `models/` | The two models |
+| `models/` | The three models and their model card |
 | `plugin/sentence_maker.lua` | The plugin: the word lattice, the beam search and the word ranking |
 | `plugin/charmodel.lua` | The Transformer in pure Lua |
 | `plugin/charmodel_jit.lua` | The same Transformer for LuaJIT |

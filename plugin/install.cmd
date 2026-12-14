@@ -36,7 +36,7 @@ exit /b %PINYINLM_STATUS%
 #>
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $env:PINYINLM_SELF
-$defaultModel = Join-Path $here '..\models\pinyinlm.safetensors'
+$defaultModel = Join-Path $here '..\models\pinyinlm-4x384-ngram.safetensors'
 $bigModel = Join-Path $here '..\models\pinyinlm-12x512.safetensors'
 $BEGIN = '  # >>> PinyinLM >>>'
 $END = '  # <<< PinyinLM <<<'

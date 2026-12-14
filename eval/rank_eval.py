@@ -7,8 +7,10 @@ usage: python rank_eval.py run USER_DIR CASES.tsv OUT_DIR [--split test] [--yaml
 run: types every case's keys into a fresh copy of USER_DIR per job (the sentence maker gets the case's
 context through the driver's session property), with FILE as its SCHEMA.custom.yaml and, when DIR is
 given, DIR's sentence_maker.lua and charmodel.lua in its lua/; writes OUT_DIR/menus.jsonl (the first
---top candidates of each case) and the sentence maker's per-job logs. CASES lines are
-kind<TAB>keys<TAB>context<TAB>target[<TAB>...]; a file without the kind column (keys<TAB>context<TAB>target) is read as kind
+--top candidates of each case) and the sentence maker's per-job logs. A job types its cases one after another in one
+engine process, with SENTENCE_MAKER_ISOLATE set, so that the sentence maker starts each as a fresh process would
+and no case's result depends on the ones before it (not with --commit, where each case's context is those before). CASES lines are
+kind<TAB>keys<TAB>context<TAB>target; a file without the kind column (keys<TAB>context<TAB>target) is read as kind
 "sentence".
 A file with a header that names the columns keys and entry (the published sets PinyinLM-50K and SkyDict-12K) is read
 by its columns: the rows whose split is --split where there is a split, no context where there is no such column, and,
@@ -24,10 +26,11 @@ first 2 / 3 / 5, and the mean reciprocal rank (0 beyond --top); for "sentence" c
 accuracy and character error rate, and the same for those without a context where only some have one. A "confusables"
 case is right when its word stands at its place in the candidate. A case typed with a clause is judged by the part of
 the candidate that stands for the entry: what follows the clause when the candidate has the length of both, else its
-last characters. With --sentences (the file of whole sentences the cases came from), "first" cases
-also count whether the first candidate is the whole target sentence, and the rank of the first
-candidate that is any shorter prefix of it (a word the user can pick to go on, though not the first
-word of the path).
+last characters. With --sentences (the file of whole sentences the cases came from), the "first" cases
+whose sentence is in that file (the line with the case's keys and context) also count whether the first
+candidate is the whole target sentence, and the rank of the first candidate that is any shorter prefix of it
+(a word the user can pick to go on, though not the first word of the path); the line says how many cases
+that is.
 """
 
 import argparse
@@ -74,9 +77,9 @@ def read_cases(path, split="test"):
     for line in open(path, encoding="utf-8"):
         f = line.rstrip("\n").split("\t")
         if f[0] in ("word", "first", "sentence"):
-            cases.append({"kind": f[0], "keys": f[1], "context": f[2], "target": f[3], "case": f[4] if len(f) > 4 else ""})
+            cases.append({"kind": f[0], "keys": f[1], "context": f[2], "target": f[3]})
         else:
-            cases.append({"kind": "sentence", "keys": f[0], "context": f[1], "target": f[2], "case": ""})
+            cases.append({"kind": "sentence", "keys": f[0], "context": f[1], "target": f[2]})
     return cases
 
 
@@ -111,7 +114,8 @@ def run_job(i, user_dir, yaml, lua, out_dir, cases, top, env, commit=False, sche
         e = dict(os.environ, SENTENCE_MAKER_LOG=str(log), **env)
     else:
         stdin = "".join(f"{c['keys']}\t{c['context']}\n" for c in cases)
-        e = dict(os.environ, SENTENCE_MAKER_CONTEXT_PROPERTY="1", SENTENCE_MAKER_LOG=str(log), **env)
+        e = dict(os.environ, **{"SENTENCE_MAKER_CONTEXT_PROPERTY": "1", "SENTENCE_MAKER_ISOLATE": "1",
+                                "SENTENCE_MAKER_LOG": str(log), **env})
     # bytes, not text: in text mode Python on Windows writes "\r\n" for every "\n", and the carriage return would
     # reach the engine as one more character of the case's context
     r = subprocess.run([driver, str(d), schema, str(top)], input=stdin.encode("utf-8"), capture_output=True, env=e)
@@ -206,8 +210,9 @@ def right(c, candidate):
 def score(args):
     full = {}
     if args.sentences:
-        for i, line in enumerate(open(args.sentences, encoding="utf-8")):
-            full[str(i)] = line.rstrip("\n").split("\t")[2]
+        for line in open(args.sentences, encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            full[(f[0], f[1])] = f[2]
     for d in args.out:
         rows = [json.loads(l) for l in open(Path(d) / "menus.jsonl", encoding="utf-8")]
         groups = {}
@@ -238,12 +243,14 @@ def score(args):
                 errs = sum(dist(typed(r, r["menu"][0]) if r["menu"] else "", r["target"]) for r in g)
                 line += f"  CER {errs / sum(len(r['target']) for r in g):.2%}"
             if name == "first" and full:
-                s = sum(1 for r in g if r["menu"] and r["menu"][0] == full.get(r["case"])) / len(g)
-                line += f"  sentence {s:6.1%}"
+                g = [r for r in g if (r["keys"], r["context"]) in full]
+                sent = lambda r: full[(r["keys"], r["context"])]
+                s = sum(1 for r in g if r["menu"] and r["menu"][0] == sent(r)) / len(g)
+                line += f"  sentence {s:6.1%} (of {len(g)} cases with their sentence)"
                 # any word that starts the target sentence (a proper prefix of it), not only the first word
                 pr = []
                 for r in g:
-                    t = full.get(r["case"], "")
+                    t = sent(r)
                     pr.append(next((i + 1 for i, c in enumerate(r["menu"]) if len(c) < len(t) and t.startswith(c)), None))
                 line += ("\n  first, any correct prefix word: " + "  ".join(
                     f"top{k} {sum(1 for x in pr if x and x <= k) / len(g):6.1%}" for k in (2, 3, 5))
