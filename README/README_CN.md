@@ -4,6 +4,7 @@
     <a href="../README.md">English</a> | <strong>中文</strong>
 </p>
 
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Collection-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/collections/tianyulu/pinyinlm-6b3603144d811035bcd9f14a)<br>
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 PinyinLM 是一个用于整句中文拼音输入的 Transformer。它作为未经修改的输入法引擎 [Rime](https://rime.im/) 的纯 Lua 插件，在单个 CPU 核心上离线运行。模型只对 Rime 词典允许的句子打分，因此向词典新增词语后，无需重新训练即可在句子中使用该词。
@@ -18,6 +19,7 @@ PinyinLM 是一个用于整句中文拼音输入的 Transformer。它作为未�
 其他资源请参见：
 
 * 开箱即用的输入法：[PLIME](https://github.com/lutianyu2001/PLIME)，提供适用于 Windows、macOS、Linux、Android 和 iOS 的安装包（[下载](https://github.com/lutianyu2001/PLIME/releases/latest)）
+* Hugging Face 上的模型和数据集：[PinyinLM 合集](https://huggingface.co/collections/tianyulu/pinyinlm-6b3603144d811035bcd9f14a)
 * 演示视频：https://youtu.be/OVcHIDkd1wo
 
 ## 目录
@@ -145,7 +147,7 @@ RIME_PREFIX=<LIBRIME_PREFIX> bash tests/run.sh <RIME_ICE_CLONE> models/pinyinlm-
 | `models/pinyinlm-12x512.safetensors` | 12 × 512 | 22.1 MB | 基于 LuaJIT 构建的 librime-lua（PLIME 的大型模型） |
 | `models/pinyinlm-4x384.safetensors` | 4 × 384 | 7.2 MB | 58.6 MB 的模型过大、不便分发的场景，例如网页 |
 
-三个模型都是 int8。[`models/README.md`](../models/README/README_CN.md) 是模型卡，其中包含训练数据及其许可证。
+三个模型都是 int8。[`models/README.md`](../models/README/README_CN.md) 是模型卡，其中包含训练数据及其许可证。这些模型也发布在 Hugging Face 的 [tianyulu/PinyinLM](https://huggingface.co/tianyulu/PinyinLM) 上。
 
 ## 性能
 
@@ -170,7 +172,7 @@ RIME_PREFIX=<LIBRIME_PREFIX> bash tests/run.sh <RIME_ICE_CLONE> models/pinyinlm-
 
 ## 数据集
 
-[`datasets/`](../datasets/README/README_CN.md) 收录了易混词集 PinyinLM-50K（50,700 句）、词典集 SkyDict-12K（12,197 条）以及一份 400 个生造词的词表，均采用 CC BY 4.0 许可。
+[`datasets/`](../datasets/README/README_CN.md) 收录了易混词集 PinyinLM-50K（50,700 句）、词典集 SkyDict-12K（12,197 条）以及一份 400 个生造词的词表，均采用 CC BY 4.0 许可。这两个数据集也发布在 Hugging Face 上，可通过 `load_dataset` 加载：[tianyulu/PinyinLM-50K](https://huggingface.co/datasets/tianyulu/PinyinLM-50K) 和 [tianyulu/SkyDict-12K](https://huggingface.co/datasets/tianyulu/SkyDict-12K)。
 
 其余测试集从公开数据集中切分而来，并以构建方案的形式发布。运行以下命令可在 `datasets/public-test-sets/built/` 中构建这些测试集：
 

@@ -4,6 +4,7 @@
     <strong>English</strong> | <a href="./README/README_CN.md">中文</a>
 </p>
 
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Collection-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/collections/tianyulu/pinyinlm-6b3603144d811035bcd9f14a)<br>
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
 PinyinLM is a Transformer for whole-sentence Chinese pinyin input. It runs offline on one CPU core, as a pure-Lua plugin for the unmodified input method engine [Rime](https://rime.im/). The model only scores the sentences that Rime's dictionary allows, so a word added to the dictionary can be used in sentences without retraining.
@@ -18,6 +19,7 @@ This repository is the monorepo of the PinyinLM project. It holds:
 For other resources, please see:
 
 * Ready-to-use input method: [PLIME](https://github.com/lutianyu2001/PLIME), with installers for Windows, macOS, Linux, Android and iOS ([download](https://github.com/lutianyu2001/PLIME/releases/latest))
+* Models and datasets on Hugging Face: [PinyinLM collection](https://huggingface.co/collections/tianyulu/pinyinlm-6b3603144d811035bcd9f14a)
 * Demo video: https://youtu.be/OVcHIDkd1wo
 
 ## Table of Contents
@@ -145,7 +147,7 @@ On Windows, `tests\install_files.cmd` tests `plugin\install.cmd` in a temporary 
 | `models/pinyinlm-12x512.safetensors` | 12 × 512 | 22.1 MB | librime-lua built against LuaJIT (PLIME's Large model) |
 | `models/pinyinlm-4x384.safetensors` | 4 × 384 | 7.2 MB | where 58.6 MB is too large to ship, such as a web page |
 
-All three are int8. [`models/README.md`](models/README.md) is the model card, with the training data and their licenses.
+All three are int8. [`models/README.md`](models/README.md) is the model card, with the training data and their licenses. The models are also on Hugging Face as [tianyulu/PinyinLM](https://huggingface.co/tianyulu/PinyinLM).
 
 ## Performance
 
@@ -170,7 +172,7 @@ With the 4×384 n-gram model, a keystroke takes 41 ms on average and 85 ms at th
 
 ## Datasets
 
-[`datasets/`](datasets/README.md) holds the confusables set PinyinLM-50K (50,700 sentences), the dictionary set SkyDict-12K (12,197 entries) and a list of 400 coined words, all under CC BY 4.0.
+[`datasets/`](datasets/README.md) holds the confusables set PinyinLM-50K (50,700 sentences), the dictionary set SkyDict-12K (12,197 entries) and a list of 400 coined words, all under CC BY 4.0. The two sets are also on Hugging Face, where `load_dataset` loads them: [tianyulu/PinyinLM-50K](https://huggingface.co/datasets/tianyulu/PinyinLM-50K) and [tianyulu/SkyDict-12K](https://huggingface.co/datasets/tianyulu/SkyDict-12K).
 
 The other test sets are cut from public datasets and published as recipes. This builds them in `datasets/public-test-sets/built/`:
 
