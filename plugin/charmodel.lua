@@ -745,6 +745,11 @@ local function window(m, st)
   return anc, n
 end
 
+-- Empties anc[1..n] after a pass: what stands there keeps its state, and every state before it, from the collector.
+local function release(anc, n)
+  for j = 1, n do anc[j] = nil end
+end
+
 -- cos and sin of position * theta_i for the rotary embeddings (cached per position).
 local function rope_tables(m, pos)
   local t = m.rope_cs[pos]
@@ -981,6 +986,7 @@ local function forward(m, st)
   if L == at then ngram_add(m, st, x) end
   ain(m, m.blocks[L], L, st, x, q)
   st.x, st.q = x, q
+  release(anc, n)
 end
 
 -- The rest of the last layer and the final LayerNorm (fixed point), once per state, when first scored.
@@ -990,6 +996,7 @@ local function hidden(st)
   local anc, n = window(m, st)
   local aout = m.pair and attention_out_r or attention_out
   aout(m, m.blocks[L], L, anc, n, x, st.q)
+  release(anc, n)
   local h = {}
   m.normf(x, h, m.final_g, m.final_b, m.d)
   local sum = 0
@@ -1314,6 +1321,8 @@ local function run_pair(self, a, b, xA, xB)
   if L == at then ngram_add2(self, a, b, xA, xB) end
   attention_in2(self, self.blocks[L], L, a, b, xA, xB, qA, qB)
   a.x, a.q, b.x, b.q = xA, qA, xB, qB
+  release(P.ancA, nA)
+  release(P.ancB, nB)
   return a, b
 end
 
@@ -1365,6 +1374,8 @@ function Model:scores2(a, tokensA, b, tokensB, outA, outB)
     local P, L = self.pair, self.layers
     local nA, nB = window_into(self, a, P.ancA), window_into(self, b, P.ancB)
     attention_out2(self, self.blocks[L], L, P.ancA, nA, P.ancB, nB, a.x, b.x, a.q, b.q)
+    release(P.ancA, nA)
+    release(P.ancB, nB)
     close(self, a)
     close(self, b)
   end
